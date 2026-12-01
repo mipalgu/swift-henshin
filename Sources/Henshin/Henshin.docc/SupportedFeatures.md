@@ -11,7 +11,10 @@ transformation in the double-pushout approach with application conditions.
 
 - Nodes and edges of the left-hand side without an image in the right-hand side are
   deleted; those of the right-hand side without an origin are created; mapped ones are
-  preserved. A node matches objects of its class and of its subclasses.
+  preserved. A node matches objects of its class and of its subclasses. As every model
+  object is an `EObject` in EMF, a node typed Ecore's `EObject` matches every object. A
+  class called `EObject` that a metamodel declares for itself is an ordinary class: a node
+  typed with it matches only its instances and those of its subclasses.
 - Attributes of the left-hand side constrain values: a literal must be equal, a parameter
   is bound by the first attribute it appears in and must be equal in the others, and any
   other expression is evaluated as soon as the parameters it refers to have values.
@@ -108,3 +111,23 @@ non-deterministic matching reproducible.
   effects of nested units that failed without rolling back themselves.
 - Edge positions (`index`) are read but not interpreted.
 - Only dynamic objects take part in matching.
+
+## Related Documentation
+
+### Command Line and Tutorials
+
+- [swift-henshin](https://mipalgu.github.io/swift-modelling/documentation/swift_henshin/index.html) - the command-line tool of swift-modelling
+- [Graph Transformation Rules with Henshin](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/henshin-01-graph-rules/index.html)
+- [All tutorials](https://mipalgu.github.io/swift-modelling/tutorials/tutorials/index.html)
+
+### Henshin Modules
+
+- [HenshinAnalysis](https://mipalgu.github.io/swift-henshin/documentation/henshinanalysis/) - conflicts and dependencies of rules by critical pair analysis
+- [HenshinStateSpace](https://mipalgu.github.io/swift-henshin/documentation/henshinstatespace/) - state-space exploration and model checking
+
+### Related Packages
+
+- [swift-ecore](https://mipalgu.github.io/swift-ecore/documentation/ecore/) - the Ecore metamodels and models that rules transform
+- [swift-aql](https://mipalgu.github.io/swift-aql/documentation/aql/) - evaluates the attribute expressions of rules
+- [swift-atl](https://mipalgu.github.io/swift-atl/) - ATL model transformations
+- [swift-modelling](https://mipalgu.github.io/swift-modelling/) - command-line tools and tutorials for the whole toolkit
